@@ -351,13 +351,14 @@ impl CodeEditor {
                 }
                 egui::ScrollArea::horizontal()
                     .id_salt(format!("{}_inner_scroll", self.id))
+                    .hscroll(false)
                     .show(h, |ui| {
                         let mut layouter =
                             |ui: &egui::Ui, text_buffer: &dyn TextBuffer, _wrap_width: f32| {
                                 let layout_job = highlight(ui.ctx(), self, text_buffer.as_str());
                                 ui.fonts_mut(|f| f.layout_job(layout_job))
                             };
-                        let output = egui::TextEdit::multiline(text)
+                        let output = egui::TextEdit::singleline(text)
                             .id_source(&self.id)
                             .lock_focus(true)
                             .desired_rows(self.rows)

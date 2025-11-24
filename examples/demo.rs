@@ -216,14 +216,14 @@ impl eframe::App for CodeEditorDemo {
 
             let mut editor = CodeEditor::default()
                 .id_source("code editor")
-                .with_rows(10)
+                .with_rows(1)
                 .with_fontsize(14.0)
                 .with_theme(self.theme)
                 .with_syntax(self.syntax.to_owned())
-                .with_numlines(true)
+                .with_numlines(false)
                 .with_numlines_shift(self.shift)
                 .with_numlines_only_natural(self.numlines_only_natural)
-                .vscroll(true);
+                .vscroll(false);
 
             editor.show_with_completer(ui, &mut self.code, &mut self.completer);
 
